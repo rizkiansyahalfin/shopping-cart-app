@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+    --animate-fadeIn: fadeIn 0.5s ease-out;
+
+    @keyframes fadeIn {
+        0% {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Custom dark mode variant using selector strategy */
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    body {
+        @apply bg-gray-50 text-gray-900 font-sans antialiased transition-colors duration-200;
+    }
+
+    /* Specific global overrides for dark mode if needed on body */
+    :root.dark body {
+        @apply bg-gray-900 text-gray-100;
+    }
+}
